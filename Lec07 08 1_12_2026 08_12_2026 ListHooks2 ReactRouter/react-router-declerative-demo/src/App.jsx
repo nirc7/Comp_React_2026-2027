@@ -4,6 +4,7 @@ import { Routes, Route, Link } from 'react-router';
 import Home from './Home';
 import About from './About';
 import Menu from './Menu';
+import User from './User';
 
 function App() {
 
@@ -24,7 +25,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/menu/:userId" element={<Menu />} />
-          {/*<Route path="/user" element={<CCUser />} /> */}
+          <Route path="/user" element={<User />} />
         </Routes>
 
         <h3>END</h3>

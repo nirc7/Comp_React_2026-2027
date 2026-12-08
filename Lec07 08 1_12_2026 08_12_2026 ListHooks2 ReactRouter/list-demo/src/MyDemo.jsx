@@ -18,6 +18,21 @@ export default function MyDemo(props) {
     setPersons(newP);
   }
 
+  const updatePer = (name) => {
+    let newPersons = [...persons];
+    let newInd = newPersons.findIndex(per => per === name);
+    newPersons[newInd] += ":)";
+    setPersons(newPersons);
+  }
+
+  const deletePer2 = (e) => {
+    let name = e.target.dataset.username;
+
+    let newP = persons.filter(per => per !== name);
+    console.log(newP);
+    setPersons(newP);
+  }
+
   return (
     <div style={{
       border: 'solid black 2px',
@@ -26,7 +41,11 @@ export default function MyDemo(props) {
     }}>
       <h3>My Demo</h3>
       <Inputs sendName={getName} />
-      <PersonsList persons={persons} deletePer={deletePer} />
+      <PersonsList
+        persons={persons}
+        deletePer={deletePer}
+        deletePer2={deletePer2}
+        updatePer={updatePer} />
     </div>
   )
 }
